@@ -32,7 +32,7 @@ def mcnemar_p(zero: list[int], best: list[int]) -> float:
     n = bo + zo
     if n == 0:
         return 1.0
-    return min(1.0, 2 * sum(math.comb(n, i) for i in range(min(bo, zo) + 1)) / 2 ** n)
+    return float(min(1.0, 2 * sum(math.comb(n, i) for i in range(min(bo, zo) + 1)) / 2 ** n))
 
 
 def main() -> int:

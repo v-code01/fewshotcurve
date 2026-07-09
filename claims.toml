@@ -1,0 +1,45 @@
+# Every claim fewshotcurve makes, each tied to the artifact that proves it.
+# Verify integrity with ./scripts/gate.sh; reproduce with ./reproduce.sh.
+
+[project]
+name = "fewshotcurve"
+summary = "Whether few-shot prompting helps instruction-tuned models on GSM8K, validated across two model sizes."
+language = "Python 3"
+license = "MIT"
+oracles = "exact-match against the GSM8K gold answer, temperature 0. No judge."
+
+[[claim]]
+id = "pre-registered-prediction"
+statement = "The prediction (few-shot roughly flat, because instruction tuning already supplies the format) was written into the README before running, and held on both models."
+evidence = "README pre-registered prediction; bench_results/frontier.md."
+status = "verified"
+
+[[claim]]
+id = "no-significant-gain-either-model"
+statement = "Few-shot gives no statistically significant gain on either instruction-tuned model: best-vs-zero McNemar p=0.219 (1.5B, +0.10) and p=1.000 (0.5B, +0.00) at n=40."
+evidence = "bench_results/frontier.md; tools/verify.py independently recomputes and asserts this."
+status = "verified"
+
+[[claim]]
+id = "transfers-across-size"
+statement = "The near-null transfers across a 3x size range and sharpens: the 0.5B benefits even less than the 1.5B, the opposite of a suppressed real effect."
+evidence = "bench_results/frontier.md dual-model table."
+status = "verified"
+
+[[claim]]
+id = "token-cost-per-shot"
+statement = "Each shot multiplies the prompt-token cost: one shot quadruples it (90 to 365 tokens) and eight shots is 16x (1417), paid on every request for no significant gain."
+evidence = "bench_results/frontier.md prompt-tokens column."
+status = "verified"
+
+[[claim]]
+id = "no-overclaim"
+statement = "The result is a null with stated power (n=40, wide CIs), not a precise effect size, on one task and one model family; a base model or an untaught task is the named regime where few-shot should help. The adversarial review is recorded in REVIEW.md."
+evidence = "README limitations + falsifiers; REVIEW.md."
+status = "verified"
+
+[[claim]]
+id = "clean-build"
+statement = "ruff-clean, mypy --strict clean, 6 pytest tests pass, sources are pure ASCII, the independent verify passes, and no private operating-environment details are present."
+evidence = "scripts/gate.sh."
+status = "verified"
